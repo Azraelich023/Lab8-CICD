@@ -10,7 +10,7 @@ namespace Lab2Tests
     {
         [TestCase(134.8889, 134.8889)]
         [TestCase(-0.203403, 0.203403)]
-        [TestCase(0, 0)]
+        [TestCase(0, 999)]
         public void abs1(double input, double vuvod)
         {
             double res = Mat.abs(input);

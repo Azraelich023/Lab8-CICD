@@ -1,0 +1,39 @@
+
+name: .NET 10 CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Восстановление зависимостей
+        run: dotnet restore Lab2/Lab2.sln
+
+      - name: Сборка проекта
+        run: dotnet build Lab2/Lab2.sln --configuration Release --no-restore
+
+      - name: Запуск тестов
+        run: dotnet test Lab2/Lab2.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Сохранение результатов тестирования
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore
